@@ -1,1 +1,1 @@
-UseCase4RoomSearch
+UseCase5BookingRequestQueue
