@@ -1,1 +1,1 @@
-UseCase5BookingRequestQueue
+UseCase6RoomAllocation 
