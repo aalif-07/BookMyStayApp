@@ -9,16 +9,17 @@ class Reservation {
         this.roomType = roomType;
     }
 }
-
 class BookingRequestQueue {
     private Queue<Reservation> queue = new LinkedList<>();
 
     public void addRequest(Reservation r) {
         queue.add(r);
     }
+
     public Reservation getNextRequest() {
         return queue.poll();
     }
+
     public boolean isEmpty() {
         return queue.isEmpty();
     }
@@ -44,14 +45,13 @@ class RoomInventory {
 
     public void display() {
         System.out.println("\nRemaining Inventory:");
-        for (String type : rooms.keySet()) {
-            System.out.println(type + ": " + rooms.get(type));
-        }
+        System.out.println("Single: " + rooms.get("Single"));
+        System.out.println("Double: " + rooms.get("Double"));
+        System.out.println("Suite: " + rooms.get("Suite"));
     }
 }
 
 class RoomAllocationService {
-
     private Map<String, Integer> roomCounter = new HashMap<>();
 
     public void allocateRoom(Reservation r, RoomInventory inventory) {
@@ -66,6 +66,7 @@ class RoomAllocationService {
         }
     }
 }
+
 class ConcurrentBookingProcessor implements Runnable {
 
     private BookingRequestQueue bookingQueue;
@@ -75,8 +76,8 @@ class ConcurrentBookingProcessor implements Runnable {
     public ConcurrentBookingProcessor(
             BookingRequestQueue bookingQueue,
             RoomInventory inventory,
-            RoomAllocationService allocationService) {
-
+            RoomAllocationService allocationService
+    ) {
         this.bookingQueue = bookingQueue;
         this.inventory = inventory;
         this.allocationService = allocationService;
@@ -86,7 +87,6 @@ class ConcurrentBookingProcessor implements Runnable {
     public void run() {
 
         while (true) {
-
             Reservation reservation;
             synchronized (bookingQueue) {
                 if (bookingQueue.isEmpty()) {
@@ -118,14 +118,18 @@ public class UseCase11ConcurrentBookingSimulation {
         bookingQueue.addRequest(new Reservation("Subha", "Single"));
 
         Thread t1 = new Thread(
-                new ConcurrentBookingProcessor(bookingQueue, inventory, allocationService));
+                new ConcurrentBookingProcessor(bookingQueue, inventory, allocationService)
+        );
 
         Thread t2 = new Thread(
-                new ConcurrentBookingProcessor(bookingQueue, inventory, allocationService));
+                new ConcurrentBookingProcessor(bookingQueue, inventory, allocationService)
+        );
 
+        // Start threads
         t1.start();
         t2.start();
 
+        // Wait for completion
         try {
             t1.join();
             t2.join();
@@ -133,6 +137,7 @@ public class UseCase11ConcurrentBookingSimulation {
             System.out.println("Thread execution interrupted.");
         }
 
+        // Final inventory
         inventory.display();
     }
 }
